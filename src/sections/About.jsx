@@ -3,7 +3,7 @@ import Card from "../components/Card";
 import { Globe } from "../components/Globe";
 import WorkAvailability from "../components/WorkAvailability";
 import { Frameworks } from "../components/Frameworks";
-import JumpGame from "../components/JumpGame";
+import BalloonGame from "../components/BalloonGame";
 
 const About = () => {
     const grid2Container = useRef(null);
@@ -39,7 +39,7 @@ const About = () => {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[18rem] mt-12 relative">
                 {/* Name and Description */}
                 <div className="flex items-end grid-default-color p-6 grid-1">
-                    <img src="assets/fall-tapestry.jpg" alt="About me" className="absolute scale-[1.75] -right-[5rem] -top-[1rem] md:scale-[4.5] md:left-50 md:inset-y-30 lg:scale-[2.6] pointer-events-none" />
+                    <img src="assets/great-wave.jpg" alt="About me" className="absolute scale-[1.2] -left-[2rem] -top-[5rem] md:scale-[4.5] md:left-50 md:inset-y-30 lg:scale-[2.6] pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                     <div className="z-10">
                         <p className="headtext">{greeting}</p>
@@ -47,9 +47,9 @@ const About = () => {
                     </div>
                     <div className="absolute inset-x-0 pointer-events-none -bottom-4 h-1/2 sm:h-1/3" />
                 </div>
-                {/* Skill Set */}
+                {/* Mini Game */}
                 <div className="grid-default-color grid-2">
-                    <JumpGame />
+                    <BalloonGame />
                 </div>
                 {/* Location and Remote Work */}
                 <div className="grid-black-color grid-3">

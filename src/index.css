@@ -56,6 +56,15 @@
 html {
   scroll-behavior: smooth;
 }
+
+@keyframes balloon-sway {
+  0%, 100% {
+    transform: translateX(-50%) translateX(-10px) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(-50%) translateX(10px) rotate(4deg);
+  }
+}
 body {
   background: #03070b;
   font-family: "Funnel Display", sans-serif;

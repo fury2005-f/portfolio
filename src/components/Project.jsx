@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import ProjectDetails from "./ProjectDetails";
 
-const Project = ({ title, description, subDescription, links, images, tags, setPreview }) => {
+const Project = ({ title, description, proof, subDescription, links, images, tags, setPreview }) => {
     const [isOpen, setIsOpen] = useState(false);
     const triggerRef = useRef(null);
 
@@ -21,6 +21,9 @@ const Project = ({ title, description, subDescription, links, images, tags, setP
                             </span>
                         ))}
                     </div>
+                    {proof && (
+                        <p className="mt-3 max-w-[68ch] text-sm text-ink-2">{proof}</p>
+                    )}
                 </div>
                 <button
                     type="button"

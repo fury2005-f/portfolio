@@ -32,9 +32,9 @@ function Rig() {
   })
 }
 
-export default function BirdScene() {
+export default function BirdScene({ active }) {
   return (
-    <Canvas aria-hidden="true" camera={{ position: [0, 1, 3] }}>
+    <Canvas aria-hidden="true" frameloop={active ? 'always' : 'never'} camera={{ position: [0, 1, 3] }}>
       <Suspense fallback={<Loader />}>
         <Float>
           <Bird scale={1} />

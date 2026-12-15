@@ -1,74 +1,72 @@
-# Design brief: Bharath S portfolio
+# Design brief v2: Bharath S portfolio ("Zenith")
 
-Sources: Hallmark `redesign` (full depth, theme dealt: **Lumen**, night), frontend-design principles, sloplint baseline (`.hallmark/before.txt`: 14 FAIL, 3 REFLEX, 18 WARN), ui-review checklist.
-Note: the live page could NOT be rendered for this review (browser extension offline). Findings below come from source and linter, not from screenshots. Verify visually after each merge.
+This is a **restyle and polish that keeps the site's identity**, not a new look. It supersedes brief v1 (violet/brass/Instrument Serif is cancelled).
+Evidence: the page was rendered and screenshotted at 1150px. Hallmark sloplint baseline: 14 FAIL, 3 REFLEX, 18 WARN (`.hallmark/before.txt`).
+
+## What stays (the identity)
+- The **teal mountain-and-birds hero** (`ParallaxBg`, `background-tempt-*.png`, the `Bird` 3D model) is the signature. It stays. The hero text sits over a light sky, so add a token-based scrim for contrast (see Hero).
+- The **dark teal-black ground**, the **teal/aqua accent**, and the **Funnel Display** font (the project's own chosen face). Do not swap fonts.
+- The **bento About grid** (Great Wave card, balloon game, globe, status, tech stack) and the **project rows**.
+- All copy and data. All wiring.
+
+## What changes
+Consistency, hierarchy, contrast, accessibility, motion discipline, performance, and removing generated-looking tells. The page must feel like one system instead of several effects.
 
 ## Hard rules for every task
-1. **Content is the user's real résumé.** Do not edit `src/constants/index.js`. Invent no project, metric, testimonial, logo, date or claim. Do not reword copy except where a rule below names it.
-2. **Keep wiring**: every link, form field, handler, id, `key`, `name`, route, and the EmailJS flow in Contact. Edit markup inside the component that owns it.
-3. **Stay inside your `scope` paths.** Do not run git commands, do not commit (the orchestrator commits). Do not add dependencies.
-4. Colours and fonts only via tokens (below). No hex, `white`, or `black` literals outside the token block.
-5. Motion: `transform` and `opacity` only. Never `transition: all`. Never animate width/height/top/left. Every animation has a `prefers-reduced-motion: reduce` fallback. Content must be visible without JS animation completing.
-6. Every interactive element gets a visible `:focus-visible` ring (brass, 2px, offset 2px, instant) and a pressed (`:active`) state.
-7. `overflow-x: clip` on `html` and `body`, never `hidden`, never `100vw`.
-8. Heights in `dvh`/`svh`, not `vh` or `min-h-screen`.
-9. Labels, captions, tags, nav links: body face, one step smaller, lowercase or sentence case, **no uppercase, no letter-spacing**. No middle-dot-joined strings, no arrows glued to link text, no emoji icons, no decorative status dots.
-10. Never a card inside a card. Never purple-to-blue gradients. No blurred glowing orbs.
-11. Icon-only buttons, `<svg>`, `<canvas>` get `aria-label` or `aria-hidden="true"`.
-12. Typographic quotes in prose (use ’ and “ ”). No em/en dashes in copy (use comma, colon, full stop).
+1. **Content is the user's real résumé.** Do not edit `src/constants/index.js`. Invent no project, metric, testimonial, logo, date, claim, button or link. Do not reword copy except where a rule below names it. Changing letter case or removing a glued arrow is styling and is allowed.
+2. **Keep wiring**: every link, form field, handler, id, `key`, `name`, route and the EmailJS flow in Contact.
+3. **Stay inside your `scope` paths.** No git commands, no commits (the orchestrator commits), no new dependencies.
+4. Colours only via the tokens below. No hex, `white` or `black` literals outside the token block. Tailwind default palette classes (`red-500`, `neutral-300`, etc.) are replaced with token classes.
+5. Motion: `transform` and `opacity` only. Never `transition: all`. Never animate width/height/top/left. Every animation has a `prefers-reduced-motion: reduce` fallback. Content visible without animation finishing.
+6. Every interactive element: visible `:focus-visible` ring (2px accent, 2px offset, instant) and an `:active` state.
+7. `overflow-x: clip` on `html` and `body`; never `overflow-x: hidden`, never `100vw` widths.
+8. Heights in `dvh`/`svh`, not `vh` / `min-h-screen`.
+9. Labels, captions, tags, nav links: sentence case, one step smaller, **no uppercase, no letter-spacing**. No middle-dot-joined strings, no arrows glued to link text (drop the `→` in "Read More →" and keep the text), no emoji icons, no decorative status dots.
+10. One radius per nesting level (12px surfaces, 999px pills). Never a card inside a card. No purple-to-blue gradients. No blurred glow orbs (`blur-3xl` fills).
+11. Icon-only buttons, `<svg>` and `<canvas>` get `aria-label` or `aria-hidden="true"`.
+12. Typographic quotes (’ “ ”) in prose; no em or en dashes in copy (comma, colon or full stop; change nothing else in the wording).
+13. Text contrast 4.5:1 minimum against its actual background.
 
-## Tokens (Task T1 owns these; all others consume them)
-Declare in `@theme` in `src/index.css` and mirror as CSS variables on `:root`.
+## Tokens (task T1 owns; everyone else consumes)
+Keep the existing token names working (aliases) so nothing breaks mid-redesign. Add and use these. Values are oklch, tuned to the existing teal-black look:
 
 ```
---color-paper:   oklch(12.5% 0.027 290)   page ground (violet-black)
---color-paper-2: oklch(16% 0.03 290)      bands, wells
---color-paper-3: oklch(20% 0.032 290)     raised surface
---color-ink:     oklch(96% 0.01 300)      body and headings
---color-ink-2:   oklch(85% 0.017 298)
---color-muted:   oklch(69% 0.026 295)     labels, captions (check 4.5:1 on paper)
---color-rule:    oklch(27% 0.034 290)     hairlines
---color-rule-2:  oklch(36% 0.04 292)      control edges
---color-accent:  oklch(80% 0.15 62)       molten brass: primary fill, focus ring, one line per screen. Under 5% of any screen.
---color-accent-ink: oklch(14% 0.028 290)  text on brass
---color-accent-2: oklch(72% 0.15 12)      rose: the one verb in the hero headline only
---color-live:    oklch(80% 0.13 155)      "available for work" state only
---radius-card: 10px   --radius-pill: 999px   --rule-hair: 1px
---shadow-card: 0 28px 64px -30px oklch(4% 0.02 290 / 0.8)
+--color-paper:    oklch(13% 0.02 215)   page ground (replaces #03070b)
+--color-paper-2:  oklch(17% 0.025 215)  wells, bands
+--color-paper-3:  oklch(22% 0.03 215)   raised surface
+--color-ink:      oklch(96% 0.01 200)   headings, body (replaces pure white)
+--color-ink-2:    oklch(85% 0.015 205)
+--color-muted:    oklch(70% 0.03 210)   labels, captions
+--color-rule:     oklch(28% 0.03 215)   hairlines
+--color-rule-2:   oklch(38% 0.04 212)   control edges
+--color-accent:   oklch(80% 0.13 190)   teal/aqua: primary fill, focus ring, links on hover
+--color-accent-ink: oklch(15% 0.03 215) text on accent fill
+--color-live:     oklch(80% 0.15 155)   "open to opportunities" status only
+--radius-card: 12px   --radius-pill: 999px   --rule-hair: 1px
+--shadow-card: 0 28px 64px -30px oklch(4% 0.02 215 / 0.8)
 ```
-Remove the old palette names (`aqua, mint, royal, lavender, fuchsia, sun, sand, coral…`) only after no file references them; T1 keeps them as aliases to the new tokens so other tasks do not break the build mid-redesign. T1 also replaces the body `#03070b` and `color: white`.
+Old names (`aqua, mint, sun, sand, sandstone, amber, brimstone, coral, royal, lavender, fuchsia, orange, midnight, navy, indigo, storm, primary`) stay defined as aliases to the nearest token above, so no file breaks. T1 also adds: `.btn`, `.btn--primary` (accent fill, accent-ink text, pill, 44px), `.btn--secondary` (hairline pill), `.well` (paper-2, 1px rule, 12px radius), global focus/active/reduced-motion rules, and the heading utility `.text-heading` (Funnel Display, weight 600, `clamp(2rem, 4vw, 3.5rem)`, line-height 1.05, `text-wrap: balance`).
 
 ## Type
-- Fonts: **Instrument Serif** (display), **Geist** (body 400/500), **Geist Mono** (readouts and code only, 13px). Replace the Funnel Display import with one Google Fonts `<link>` in `index.html` (preconnect, `display=swap`).
-- Display: Instrument Serif 400, **lowercase**, tracking -0.015em, line-height 0.95 to 1.02. Sets a step large: hero `clamp(3.5rem, 9vw, 8rem)`; section heads `clamp(2.5rem, 5vw, 4.5rem)`. Heads are one weight, one colour.
-- Body 16px minimum, line-height 1.6, measure under 70ch. Figures use `tabular-nums`.
-- Labels: Geist 400, 14px, `--color-muted`, lowercase, untracked.
-- Hero headline has exactly one accented word, a verb, in `--color-accent-2` with a 1px underline that draws in once (`transform: scaleX`). Waive nothing else.
+Funnel Display only. Scale: hero name `clamp(2rem,4vw,3rem)`; hero flip-word `clamp(3.5rem,9vw,7rem)` weight 800; section heads `.text-heading`; body 16px/1.6, measure under 70ch; labels 14px muted. Left aligned except the hero on mobile. One weight and one colour per heading.
 
-## Layout
-- One container: `max-w-7xl`, centred, same gutters everywhere (`.c-space`). One vertical rhythm between sections (`py-24 md:py-32`).
-- Hero at 1280x800: headline, one sentence, primary action all visible without scrolling. The 3D bird may stay as the signature but must not cover text and must be lazy-loaded.
-- Surfaces: hairline 1px wells on `paper-2`, 10px radius, pills for controls. Depth by lightness step, not glow. At most two bands per page. One blueprint-grid texture (1px lines, 48px pitch) inside one well only, never under running text.
-- One primary button (solid brass pill, ink text) and one secondary (hairline pill), 44px tall minimum.
-
-## Motion
-One orchestrated moment: the hero verb underline draws in once, plus the existing hero headline entrance (shorten the 1.0 to 1.8s stagger delays to under 0.8s total). Everything else is state feedback only (hover, press, expand). Remove ambient loops that do not carry meaning: Marquee testimonials pause on reduced motion; Particles and ParallaxBg stop under reduced motion and when the tab is hidden.
+## Hero (identity piece)
+Keep the mountains, birds, "Hi, I'm Bharath S / A builder of / FlipWords / software & data products" exactly. Fix: (a) add a token scrim (a gradient from `--color-paper` at ~70% opacity on the left and bottom to transparent) behind the text so contrast is 4.5:1 over the sky, (b) tighten the line spacing so "Hi, I'm Bharath S" and "A builder of" do not collide, (c) `min-h-dvh`, no `100vw`, (d) entrance delays under 0.8s total, (e) no new buttons or sentences (the nav already holds the actions). The FlipWords word is the hero's single emphasis; no extra accented word.
 
 ## Per-section changes
-| Section | Change | Agent |
-|---|---|---|
-| Tokens, fonts, base CSS | Everything above, plus `:focus-visible`, `:active`, reduced-motion block, `overflow-x: clip`, `dvh` | codex |
-| Navbar | Lowercase links in body face, hairline bottom rule, brass focus ring, 44px targets, mobile menu with focus trap and Escape, `aria-expanded` | gemini |
-| Hero + HeroText | New headline hierarchy in Instrument Serif, one verb accent, one sentence, primary and secondary action using existing real links, `min-h-dvh`. Keep FlipWords words as they are. | gemini |
-| About | Hairline wells, one consistent radius, no card-in-card, left aligned, Geist body; fix straight quotes and the dash (`About.jsx:57-58`) | gemini |
-| Projects + Project + ProjectDetails | Row or well layout, tokens instead of default palette classes (`ProjectDetails.jsx:232`), left-aligned text (no `text-justify`), modal focus trap, Escape closes, `aria-modal`, scroll lock | codex (logic) |
-| Experiences + Timeline | Hairline timeline using tokens (`Timeline.jsx:40`), no palette literals | gemini |
-| Testimonials | Keep every review as found. Quiet well styling, `aria-hidden` on the duplicated marquee row, pause under reduced motion. Owner must confirm these are real (see handoff). | gemini |
-| Contact + Alert | Labels and errors in body face, no uppercase (`Contact.jsx:127`, `Alert.jsx:14`), associated `<label>`s, errors next to fields, keep EmailJS logic untouched | codex |
-| Footer | Drop the stock "All rights reserved" line only if owner agrees; otherwise keep. Tokens only. | gemini |
-| Frameworks, Globe, BalloonGame, Particles, ParallaxBg, Bird | Performance and a11y: lazy-load the Canvas/Globe via `React.lazy` + `Suspense`, `aria-label`/`aria-hidden`, remove `blur-3xl` orbs in BalloonGame, replace colour literals with tokens, remove `font-mono` labels, no `hover:scale-110` on images | codex |
+| Section | Change |
+|---|---|
+| Navbar | Floating nav over content is unreadable where it overlaps cards (seen at About). Give it a solid-enough token background (paper at 80%, hairline bottom rule, no see-through blur over text), sentence-case links, 44px targets, mobile menu with `aria-expanded`, Escape to close |
+| About bento | One radius, hairline wells, no card-in-card, readable caption text on the Great Wave card via a token scrim; fix straight quotes and the dash in "Bengaluru, India, working with teams anywhere" style lines (wording unchanged apart from punctuation) |
+| Balloon game | Title "POP THE BALLOONS!" to sentence case, labels not `font-mono`, tokens instead of literals, remove glow orbs, `aria-label` on the svg, nothing changes in gameplay |
+| Projects | Keep rows. Tag pills use tokens; "Read More" without the arrow glyph; modal: `role=dialog`, `aria-modal`, focus trap, Escape, scroll lock, left-aligned text |
+| Experiences / Timeline | Hairline timeline in tokens, no default palette classes |
+| Testimonials | Keep every review exactly; hairline cards, token fades, duplicate marquee row `aria-hidden`, marquee stops under reduced motion. Owner to confirm these are real. |
+| Contact | Real labels, accent focus ring, errors beside fields in sentence case, EmailJS untouched |
+| Footer | Tokens only; keep every link and line |
+| Effects | Lazy-load the three.js canvas and Globe, stop Particles/ParallaxBg under reduced motion or hidden tab, no `hover:scale-110` on images |
 
-## Acceptance (the orchestrator runs `npm run build`; reviewers also check)
-- No new linter FAILs from `node ~/.claude/skills/hallmark/scripts/sloplint.mjs src --genre atmospheric`.
-- Contact form still posts through EmailJS; all 8 links still resolve; `src/constants/index.js` unchanged.
-- Mobile 375px: no horizontal scroll. Keyboard: all controls reachable and visibly focused.
+## Acceptance
+- `npm run build` passes; no new sloplint FAILs on touched files.
+- All links and the EmailJS form still work; `src/constants/index.js` unchanged.
+- 375px: no horizontal scroll. Keyboard: every control reachable and visibly focused.

@@ -21,8 +21,9 @@ const About = () => {
                         </div>
                     </div>
                     <div className="space-y-1.5 md:space-y-4 text-sm leading-tight md:text-base md:leading-relaxed text-ink-2">
-                        <p>{education.contents[0]}</p>
-                        <p>{education.contents[1]}</p>
+                        {education.contents.map((line, index) => (
+                            <p key={index}>{line}</p>
+                        ))}
                     </div>
                 </div>
                 {/* Hackathons */}

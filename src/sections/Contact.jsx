@@ -7,6 +7,16 @@ import { Particles } from "../components/Particles";
 
 const OWNER_EMAIL = "bharath2s005@gmail.com";
 
+const fieldClass = "block w-full min-h-[44px] rounded-card border border-rule-2 bg-paper px-4 py-3 text-base text-ink placeholder:text-muted focus:outline-2 focus:outline-offset-2 focus:outline-accent active:border-accent";
+
+function FieldError({ name, errors }) {
+    return errors[name] ? (
+        <p id={`${name}-error`} className="mt-2 text-sm text-accent">
+            {errors[name]}
+        </p>
+    ) : null;
+}
+
 const EMAILJS_CONFIGURED = Boolean(
     import.meta.env.VITE_EMAILJS_SERVICE_ID &&
     import.meta.env.VITE_EMAILJS_TEMPLATE_ID &&
@@ -21,12 +31,19 @@ const Contact = () => {
     });
 
     const [isLoading, setIsLoading] = useState(false);
+    const [errors, setErrors] = useState({});
+
+    const updateError = ({ target }) => {
+        const { name, validationMessage } = target;
+        setErrors(previous => ({ ...previous, [name]: validationMessage }));
+    };
     const [showAlert, setShowAlert] = useState(false);
     const [alertType, setAlertType] = useState("success");
     const [alertMessage, setAlertMessage] = useState("");
 
     const handleChange = (e) => {
-        setFormData({...formData, [e.target.name]: e.target.value})
+        setFormData({...formData, [e.target.name]: e.target.value});
+        if (errors[e.target.name]) updateError(e);
     };
 
     const showAlertMessage = (type, message) => {
@@ -87,55 +104,63 @@ const Contact = () => {
                 className="absolute inset-0 -z-50 pointer-events-none"
                 quantity={100}
                 ease={80}
-                color={'#fff'}
                 refresh
             />
             {showAlert && <Alert type={alertType} text={alertMessage} />}
-            <div className="flex flex-col items-center justify-center w-full max-w-md p-5 mx-auto border border-white/10 rounded-2xl bg-black relative z-10">
-                <div className="flex flex-col items-start w-full gap-5 mb-10">
-                    <h2 className="text-heading">
-                        Let's Talk
+            <div className="well relative z-10 mx-auto w-full min-w-0 max-w-xl p-5 text-left sm:p-8">
+                <div className="mb-8">
+                    <h2 className="text-heading text-ink">
+                        Let’s Talk
                     </h2>
-                    <p className="font-normal text-neutral-400">
-                        Have an internship, a project, or a role in mind? I'm open to full-stack, backend, and ML work. Drop a message and I'll get back to you.
+                    <p className="mt-4 text-base leading-[1.6] text-ink-2">
+                        Have an internship, a project, or a role in mind? I’m open to full-stack, backend, and ML work. Drop a message and I’ll get back to you.
                     </p>
                 </div>
-                <form className="w-full" onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit} onInvalid={updateError}>
                     <div className="mb-5">
-                        <label htmlFor="name" className="block mb-2 text-sm font-medium text-white">Full Name</label>
-                        <input id="name" name="name" type="text" className="field-input field-input-focus" placeholder="John Doe" required autoComplete="name" value={formData.name} onChange={handleChange}/>
+                        <label htmlFor="name" className="mb-2 block text-sm text-muted">Full name</label>
+                        <input id="name" name="name" type="text" className={fieldClass}
+                            aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined}
+                            placeholder="John Doe" required autoComplete="name" value={formData.name} onChange={handleChange} />
+                        <FieldError name="name" errors={errors} />
                     </div>
                     <div className="mb-5">
-                        <label htmlFor="email" className="block mb-2 text-sm font-medium text-white">Email</label>
-                        <input id="email" name="email" type="email" className="field-input field-input-focus" placeholder="johndoe@email.com" required autoComplete="email" value={formData.email} onChange={handleChange}/>
+                        <label htmlFor="email" className="mb-2 block text-sm text-muted">Email</label>
+                        <input id="email" name="email" type="email" className={fieldClass}
+                            aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined}
+                            placeholder="johndoe@email.com" required autoComplete="email" value={formData.email} onChange={handleChange} />
+                        <FieldError name="email" errors={errors} />
                     </div>
                     <div className="mb-5">
-                        <label htmlFor="message" className="block mb-2 text-sm font-medium text-white">Message</label>
-                        <textarea id="message" name="message" type="text" rows="4" className="field-input field-input-focus" placeholder="Share your thoughts..." required autoComplete="message" value={formData.message} onChange={handleChange}/>
+                        <label htmlFor="message" className="mb-2 block text-sm text-muted">Message</label>
+                        <textarea id="message" name="message" rows="4" className={`${fieldClass} resize-y`}
+                            aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined}
+                            placeholder="Share your thoughts..." required autoComplete="message" value={formData.message} onChange={handleChange} />
+                        <FieldError name="message" errors={errors} />
                     </div>
-                    <button type="submit" disabled={isLoading} className="w-full flex items-center justify-center gap-2 px-1 py-3 text-lg text-center rounded-md cursor-pointer bg-radial from-sand to-sun hover-animation disabled:opacity-70 disabled:cursor-not-allowed">
+                    <button type="submit" disabled={isLoading} className="btn btn--primary w-full gap-2 active:opacity-90 disabled:cursor-not-allowed">
                         {isLoading ? "Sending..." : (
                             <>
-                                Send <Send className="w-4 h-4" />
+                                Send <Send aria-hidden="true" className="size-4" />
                             </>
                         )}
                     </button>
                 </form>
 
                 <div className="flex items-center w-full gap-3 my-6">
-                    <div className="flex-1 h-px bg-white/10" />
-                    <span className="text-xs text-neutral-500 uppercase tracking-wide">or reach me directly</span>
-                    <div className="flex-1 h-px bg-white/10" />
+                    <div className="h-px flex-1 bg-rule" />
+                    <span className="text-sm text-muted">Or reach me directly</span>
+                    <div className="h-px flex-1 bg-rule" />
                 </div>
 
-                <div className="flex flex-col items-center w-full gap-3 sm:flex-row sm:justify-center">
+                <div className="grid gap-3 sm:grid-cols-2">
                     <CopyEmailButton />
                     <a
                         href={`mailto:${OWNER_EMAIL}`}
-                        className="relative flex items-center justify-center gap-2 px-1 py-4 text-sm text-center rounded-full font-extralight bg-primary w-[12rem] cursor-pointer hover-animation"
+                        className="btn btn--secondary gap-2 text-sm active:bg-paper-3"
                     >
-                        <Mail className="w-4 h-4" />
-                        Open Mail App
+                        <Mail aria-hidden="true" className="size-4" />
+                        Open mail app
                     </a>
                 </div>
             </div>

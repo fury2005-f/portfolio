@@ -4,6 +4,7 @@ export const myProjects = [
     title: "Predictive Maintenance System",
     description:
       "An end-to-end predictive maintenance pipeline that forecasts equipment failure from time-series sensor data, combining engineered features with tuned classical ML and PyTorch deep learning models.",
+    proof: "Tuned XGBoost reached a 0.81 F1-score on the held-out failure class.",
     subDescription: {
       general: [
         "Built a full pipeline from raw sensor ingestion to failure prediction on time-series data.",
@@ -39,6 +40,7 @@ export const myProjects = [
     title: "Sentiment Analysis Dashboard",
     description:
       "A full-stack sentiment analysis dashboard with a Python/Flask REST API backend and a React + Tailwind CSS frontend that visualises live sentiment with interactive charts.",
+    proof: "Scored text with NLTK VADER and exposed the results through a REST API.",
     subDescription: {
       general: [
         "Scored text with NLTK VADER and exposed the results through a REST API.",
@@ -73,6 +75,7 @@ export const myProjects = [
     title: "Bank Management System",
     description:
       "A Java Swing desktop application for core banking operations, backed by a MySQL database over JDBC and built following a structured SDLC from design through testing.",
+    proof: "Login authentication and balance-validation logic to prevent overdrafts.",
     subDescription: {
       general: [
         "Desktop app for account creation, balance inquiry, deposits, and withdrawals.",

@@ -5,24 +5,12 @@ export default {
   ],
   theme: {
     extend: {
-      colors: {
-        primary: '#030412',
-        midnight: '#06091f',
-        navy: '#161a31',
-        indigo: '#1f1e39',
-        storm: '#282b4b',
-        aqua: '#33c2cc',
-        mint: '#57db96',
-        royal: '#5c33cc',
-        lavender: '#7a57db',
-        fuchsia: '#ca2f8c',
-        orange: '#2f9e9e',
-        sand: '#2ab0a4',
-        sun: '#35e0c1',
-        amber: '#0f3b3f',
-        brimstone: '#03080b',
-        coral: '#4f9dff',
-      },
+      colors: Object.fromEntries([
+        'paper', 'paper-2', 'paper-3', 'ink', 'ink-2', 'muted', 'rule', 'rule-2',
+        'accent', 'accent-ink', 'live', 'primary', 'midnight', 'navy', 'indigo',
+        'storm', 'aqua', 'mint', 'royal', 'lavender', 'fuchsia', 'orange', 'sand',
+        'sandstone', 'sun', 'amber', 'brimstone', 'coral',
+      ].map(name => [name, `var(--color-${name})`])),
       animation: {
         orbit: 'orbit 50s linear infinite',
         marquee: 'marquee 50s linear infinite',

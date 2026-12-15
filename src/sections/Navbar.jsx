@@ -70,7 +70,7 @@ const Navbar = () => {
     }, [isOpen]);
 
     return (
-        <header className="fixed inset-x-0 top-0 z-20 w-full border-b border-rule bg-paper/80">
+        <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-rule bg-paper">
             <div className="mx-auto c-space max-w-7xl">
                 {/* Header */}
                 <div className="flex items-center justify-between py-2">

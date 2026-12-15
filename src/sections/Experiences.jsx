@@ -3,10 +3,10 @@ import { experiences } from "../constants";
 
 const Experiences = () => {
     return (
-        <div className="w-full ">
-            <Timeline data={experiences}/>
-        </div>
-    )
+        <section className="w-full">
+            <Timeline data={experiences} />
+        </section>
+    );
 };
 
 export default Experiences;

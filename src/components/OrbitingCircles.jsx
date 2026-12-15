@@ -17,13 +17,13 @@ export function OrbitingCircles({
     return (
         <>
             {path && (
-                <svg
+                <svg aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     version="1.1"
                     className="pointer-events-none absolute inset-0 size-full"
                 >
                     <circle
-                        className="stroke-1 stroke-white/10"
+                        className="stroke-1 stroke-rule"
                         cx="50%"
                         cy="50%"
                         r={radius}
@@ -45,7 +45,7 @@ export function OrbitingCircles({
                         }
                         }
                         className={twMerge(
-                        `absolute flex size-[var(--icon-size)] transform-gpu animate-orbit items-center justify-center rounded-full ${reverse ? "[animation-direction:reverse]" : ""}`,
+                        `absolute flex size-[var(--icon-size)] transform-gpu animate-orbit motion-reduce:[animation-play-state:paused] hover:bg-paper-3 hover:ring-2 hover:ring-accent items-center justify-center rounded-full ${reverse ? "[animation-direction:reverse]" : ""}`,
                         className,
                         )}
                         {...props}

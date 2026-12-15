@@ -1,55 +1,34 @@
+import { motion as Motion, useReducedMotion } from "motion/react";
 import { FlipWords } from "./FlipWords";
-import { motion } from "motion/react";
 
-const HeroText = () => {
-    const words=["Full-Stack", "ML-Powered", "Cloud-Native", "End-to-End"]; // Words to flip
-    const name = "Hi, I'm Bharath S";
-    const variants = {
-        hidden: { opacity: 0, x: -50 },
-        visible: { opacity: 1, x: 0 }
-    };
+const words = ["Full-Stack", "ML-Powered", "Cloud-Native", "End-to-End"];
+
+export default function HeroText() {
+    const reducedMotion = useReducedMotion();
 
     return (
-        <div className="z-10 mt-20 text-center md:mt-40 md:text-left rounded-3xl bg-clip-text">
-            {/* Desktop */}
-            <div className="flex-col hidden md:flex c-space">
-                {/* Title */}
-                <motion.h1 className="text-4xl font-medium" variants={variants} initial="hidden" animate="visible" transition={{ delay: 1 }}>
-                    {name}
-                </motion.h1>
-
-                <div className="flex flex-col items-start">
-                    <motion.p className="text-5xl font-medium text-neutral-300" variants={variants} initial="hidden" animate="visible" transition={{ delay: 1.2 }}>
-                        A builder of
-                    </motion.p>
-                    <motion.div className="-ml-1 -mt-2" variants={variants} initial="hidden" animate="visible" transition={{ delay: 1.5 }}>
-                        <FlipWords className="font-black text-white text-8xl" words={words}/>
-                    </motion.div>
-                    <motion.p className="text-4xl font-medium text-neutral-300" variants={variants} initial="hidden" animate="visible" transition={{ delay: 1.8 }}>
-                        software & data products
-                    </motion.p>
-                </div>
-            </div>
-
-            {/* Mobile */}
-            <div className="flex flex-col space-y-6 md:hidden c-space">
-                <motion.p className="text-4xl font-medium" variants={variants} initial="hidden" animate="visible" transition={{ delay: 1 }}>
-                    {name}
-                </motion.p>
-                <div>
-                    <motion.p className="text-5xl font-black text-neutral-300" variants={variants} initial="hidden" animate="visible" transition={{ delay: 1.2 }}>
-                        Building
-                    </motion.p>
-                    <motion.div variants={variants} initial="hidden" animate="visible" transition={{ delay: 1.5 }}>
-                        <FlipWords className="font-bold text-white text-7xl" words={words}/>
-                    </motion.div>
-                    <motion.p className="text-4xl font-black text-neutral-300" variants={variants} initial="hidden" animate="visible" transition={{ delay: 1.8 }}>
-                        products
-                    </motion.p>
-                </div>
-            </div>
-        </div>
-    )
-};
-
-export default HeroText;
+        <Motion.div
+            initial={reducedMotion ? false : { y: 12 }}
+            animate={{ y: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.45, ease: "easeOut" }}
+            className="relative isolate mx-auto w-fit max-w-full text-center font-medium leading-tight text-ink-2 md:mx-0 md:text-left"
+        >
+            {/* Keep contrast local to the copy where the sky gradients fade out. */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-24 -z-10 bg-paper/70 mask-x-from-[calc(100%-6rem)] mask-y-from-[calc(100%-6rem)]"
+            />
+            <h1 className="mb-6 text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.15] text-ink">
+                Hi, I'm Bharath S
+            </h1>
+            <p className="text-[clamp(1.5rem,3vw,2.25rem)]">A builder of</p>
+            <FlipWords
+                words={words}
+                className="my-2 text-[min(13vw,3.5rem)] font-extrabold leading-[1.1] text-ink md:text-[clamp(3.5rem,9vw,7rem)]"
+            />
+            <p className="text-balance text-[clamp(1.25rem,2.5vw,2rem)]">
+                software &amp; data products
+            </p>
+        </Motion.div>
+    );
+}

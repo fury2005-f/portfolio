@@ -17,11 +17,13 @@ export default function Hero() {
     }, []);
 
     return (
-        <section className="relative isolate flex min-h-dvh items-start justify-center overflow-clip text-ink md:justify-start c-space">
+        <section className="relative isolate min-h-dvh overflow-clip text-ink">
             <ParallaxBg animate={visible && !reducedMotion} />
-            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-paper/75 via-transparent to-transparent" />
-            <div aria-hidden="true" className="absolute inset-0 bg-paper/70 md:bg-transparent md:bg-linear-to-r md:from-paper/75 md:via-paper/70 md:to-transparent" />
-            <HeroText />
+            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-paper/75 to-transparent" />
+            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-paper/60 to-transparent to-55%" />
+            <div className="relative z-10 mx-auto w-full max-w-7xl pt-20 md:pt-40 c-space">
+                <HeroText />
+            </div>
             {!reducedMotion && visible && (
                 <figure aria-hidden="true" className="absolute inset-0">
                     <Suspense fallback={null}>

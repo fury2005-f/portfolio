@@ -1,103 +1,140 @@
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+
+const NAV_ITEMS = [
+    { href: "#home", label: "Home" },
+    { href: "#about", label: "About" },
+    { href: "#work", label: "Work" },
+    { href: "#contact", label: "Contact" },
+];
 
 // Navigation Component
-function Navigation ({ onNavClick }) {
+function Navigation({ onNavClick }) {
     const handleClick = (e, href) => {
         e.preventDefault();
         const targetId = href.substring(1); // Remove the # symbol
         const targetElement = document.getElementById(targetId);
-        
+
         if (targetElement) {
+            const prefersReducedMotion = Boolean(
+                window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+            );
             targetElement.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+                block: "start",
             });
         }
-        
+
         // Call the callback to close mobile menu
         if (onNavClick) onNavClick();
     };
 
     return (
         <ul className="nav-ul">
-            <li className="nav-li">
-                <a 
-                    className="nav-link" 
-                    href="#home"
-                    onClick={(e) => handleClick(e, "#home")}
-                >
-                    Home
-                </a>
-            </li>
-            <li className="nav-li">
-                <a 
-                    className="nav-link" 
-                    href="#about"
-                    onClick={(e) => handleClick(e, "#about")}
-                >
-                    About
-                </a>
-            </li>
-            <li className="nav-li">
-                <a 
-                    className="nav-link" 
-                    href="#work"
-                    onClick={(e) => handleClick(e, "#work")}
-                >
-                    Work
-                </a>
-            </li>
-            <li className="nav-li">
-                <a 
-                    className="nav-link" 
-                    href="#contact"
-                    onClick={(e) => handleClick(e, "#contact")}
-                >
-                    Contact
-                </a>
-            </li>
+            {NAV_ITEMS.map(({ href, label }) => (
+                <li key={href} className="nav-li">
+                    <a
+                        className="nav-link px-2 max-sm:w-full max-sm:px-0"
+                        href={href}
+                        onClick={(e) => handleClick(e, href)}
+                    >
+                        {label}
+                    </a>
+                </li>
+            ))}
         </ul>
     );
-};
+}
 
 const Navbar = () => {
     // Burger Menu State
     const [isOpen, setIsOpen] = useState(false);
+    const toggleButtonRef = useRef(null);
 
     // Navigation Menu Handler
     const handleNavClick = () => {
         setIsOpen(false);
     };
 
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const handleKeyDown = (e) => {
+            if (e.key === "Escape") {
+                setIsOpen(false);
+                toggleButtonRef.current?.focus();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isOpen]);
+
     return (
-        <div className="fixed inset-x-0 z-20 w-full backdrop-blur-lg bg-primary/40">
+        <header className="fixed inset-x-0 top-0 z-20 w-full border-b border-rule bg-paper/80">
             <div className="mx-auto c-space max-w-7xl">
                 {/* Header */}
-                <div className="flex items-center justify-between py-2 sm:py-0">
+                <div className="flex items-center justify-between py-2">
                     {/* Navigation Title */}
-                    <a href="/" className="text-xl font-bold transition-colors text-neutral-400 hover:text-white">Zenith</a>
+                    <a
+                        href="/"
+                        className="inline-flex min-h-11 items-center text-xl font-semibold text-ink hover:text-accent"
+                    >
+                        Zenith
+                    </a>
                     {/* Burger Menu Button */}
-                    <button onClick={() => setIsOpen(!isOpen)} className="flex cursor-pointer text-neutral-400 hover:text-white sm:hidden">
-                        <img src={isOpen ? "assets/close.svg" : "assets/menu.svg"} className="w-6 h-6" alt="toggle" />
+                    <button
+                        ref={toggleButtonRef}
+                        type="button"
+                        onClick={() => setIsOpen((prev) => !prev)}
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-navigation"
+                        aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+                        className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center text-ink hover:text-accent sm:hidden"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth="1.5"
+                            stroke="currentColor"
+                            aria-hidden="true"
+                            className="h-6 w-6"
+                        >
+                            {isOpen ? (
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M6 18 18 6M6 6l12 12"
+                                />
+                            ) : (
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5"
+                                />
+                            )}
+                        </svg>
                     </button>
                     {/* Navigation Links */}
-                    <nav className="hidden sm:flex">
+                    <nav aria-label="Primary" className="hidden sm:flex">
                         <Navigation onNavClick={handleNavClick} />
                     </nav>
                 </div>
             </div>
-            
+
             {/* Mobile Navigation */}
             {isOpen && (
-                <motion.div initial={{ opacity: 0, x:-10 }} animate={{ opacity:1, x:0 }} style={{ maxHeight: "100vh" }} transition={{ duration: 1 }} className="block overflow-hidden text-center sm:hidden">
-                    <nav className="pb-5">
+                <div
+                    id="mobile-navigation"
+                    className="border-t border-rule bg-paper sm:hidden"
+                >
+                    <nav aria-label="Mobile" className="py-3">
                         <Navigation onNavClick={handleNavClick} />
                     </nav>
-                </motion.div>
+                </div>
             )}
-        </div>
-    )
-}
+        </header>
+    );
+};
 
 export default Navbar;

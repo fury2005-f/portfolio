@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Globe } from "../components/Globe";
 import WorkAvailability from "../components/WorkAvailability";
 import { Frameworks } from "../components/Frameworks";
-import BalloonGame from "../components/BalloonGame";
+import ProjectSwitcher from "../components/ProjectSwitcher";
 
 const About = () => {
     const [greeting, setGreeting] = useState("Hello");
@@ -50,9 +50,9 @@ const About = () => {
                         <p className="headtext font-semibold text-ink">{greeting}</p>
                     </div>
                 </div>
-                {/* Mini Game */}
+                {/* Selected projects */}
                 <div className="well grid-2 text-left">
-                    <BalloonGame />
+                    <ProjectSwitcher />
                 </div>
                 {/* Location and Remote Work */}
                 <div className="well grid-3 p-6 text-left">

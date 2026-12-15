@@ -1,6 +1,6 @@
 "use client";
 
-import createGlobe from "cobe";
+import { useMediaQuery } from "react-responsive";
 import { useMotionValue, useSpring } from "motion/react";
 import { useEffect, useRef } from "react";
 
@@ -19,9 +19,6 @@ const GLOBE_CONFIG = {
   diffuse: 0.4,
   mapSamples: 16000,
   mapBrightness: 1.2,
-  baseColor: [0.8, 0.561, 0.314],
-  markerColor: [0.988, 0.792, 0.349],
-  glowColor: [0.988, 0.792, 0.349],
   scale: 1,
   offset: [0, 0],
   markers: [
@@ -29,12 +26,29 @@ const GLOBE_CONFIG = {
   ],
 };
 
+// Cobe takes normalized sRGB channels. Let the browser convert the OKLCH tokens.
+function globeColors(canvas) {
+  const pixel = document.createElement("canvas");
+  pixel.width = pixel.height = 1;
+  const context = pixel.getContext("2d");
+  const styles = getComputedStyle(canvas);
+  function channels(token) {
+    context.fillStyle = styles.getPropertyValue(token).trim();
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+    return [r / 255, g / 255, b / 255];
+  }
+  return {
+    baseColor: channels("--color-muted"),
+    markerColor: channels("--color-ink"),
+    glowColor: channels("--color-accent"),
+  };
+}
+
 export function Globe({ className, config = GLOBE_CONFIG }) {
-  let phi = 0;
-  let width = 0;
+  const reducedMotion = useMediaQuery({ query: "(prefers-reduced-motion: reduce)" });
   const canvasRef = useRef(null);
   const pointerInteracting = useRef(null);
-  const pointerInteractionMovement = useRef(0);
 
   const r = useMotionValue(0);
   const rs = useSpring(r, {
@@ -53,39 +67,54 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
   const updateMovement = (clientX) => {
     if (pointerInteracting.current !== null) {
       const delta = clientX - pointerInteracting.current;
-      pointerInteractionMovement.current = delta;
       r.set(r.get() + delta / MOVEMENT_DAMPING);
     }
   };
 
   useEffect(() => {
+    const canvas = canvasRef.current;
+    let globe;
+    let disposed = false;
+    let phi = config.phi ?? 0;
+    let width;
     const onResize = () => {
-      if (canvasRef.current) {
-        width = canvasRef.current.offsetWidth;
-      }
+      width = canvas.offsetWidth * (config.devicePixelRatio ?? 2);
     };
 
-    window.addEventListener("resize", onResize);
-    onResize();
+    async function load() {
+      const { default: createGlobe } = await import("cobe");
+      if (disposed) return;
+      onResize();
+      globe = createGlobe(canvas, {
+        ...globeColors(canvas),
+        ...config,
+        width,
+        height: width,
+        onRender(state) {
+          if (!reducedMotion && !document.hidden && pointerInteracting.current === null) {
+            phi += 0.005;
+          }
+          state.phi = phi + (reducedMotion ? r.get() : rs.get());
+          state.width = state.height = width;
+        },
+      });
+      window.addEventListener("resize", onResize);
+    }
 
-    const globe = createGlobe(canvasRef.current, {
-      ...config,
-      width: width * 2,
-      height: width * 2,
-      onRender: (state) => {
-        if (!pointerInteracting.current) phi += 0.005;
-        state.phi = phi + rs.get();
-        state.width = width * 2;
-        state.height = width * 2;
-      },
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      load();
     });
+    observer.observe(canvas);
 
-    setTimeout(() => (canvasRef.current.style.opacity = "1"), 0);
     return () => {
-      globe.destroy();
+      disposed = true;
+      observer.disconnect();
+      globe?.destroy();
       window.removeEventListener("resize", onResize);
     };
-  }, [rs, config]);
+  }, [r, rs, config, reducedMotion]);
 
   return (
     <div
@@ -95,12 +124,10 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
       )}
     >
       <canvas
-        className={twMerge(
-          "size-[30rem] opacity-0 transition-opacity duration-500 [contain:layout_paint_size]"
-        )}
+        aria-hidden="true"
+        className="size-[30rem] cursor-grab active:cursor-grabbing [contain:layout_paint_size]"
         ref={canvasRef}
         onPointerDown={(e) => {
-          pointerInteracting.current = e.clientX;
           updatePointerInteraction(e.clientX);
         }}
         onPointerUp={() => updatePointerInteraction(null)}

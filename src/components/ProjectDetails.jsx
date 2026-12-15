@@ -29,6 +29,8 @@ const ProjectDetails = ({ title, description, subDescription, links, images, tag
     const titleId = useId();
     const [showMobile, setShowMobile] = useState(false);
     const [highlight, setHighlight] = useState(null);
+    const liveUrl = typeof links?.live === "string" ? links.live.trim() : "";
+    const codeUrl = typeof links?.demo === "string" ? links.demo.trim() : "";
 
     useLayoutEffect(() => {
         const dialog = dialogRef.current;
@@ -115,25 +117,30 @@ const ProjectDetails = ({ title, description, subDescription, links, images, tag
                         </>
                     )}
                 </div>
-                <div className="mt-5 flex flex-wrap items-center justify-end gap-4">
-                    {images.mobile && (
-                        <button
-                            type="button"
-                            aria-expanded={showMobile}
-                            onClick={() => setShowMobile(!showMobile)}
-                            className="btn btn--secondary mr-auto"
-                        >
-                            {showMobile ? "Close preview" : "View application"}
-                        </button>
-                    )}
-                    {links.demo ? (
-                        <a href={links.demo} target="_blank" rel="noreferrer noopener" className="btn btn--primary">
-                            View code
-                        </a>
-                    ) : (
-                        <span className="text-sm text-muted">Repo coming soon</span>
-                    )}
-                </div>
+                {(images.mobile || liveUrl || codeUrl) && (
+                    <div className="mt-5 flex flex-wrap items-center justify-end gap-4">
+                        {images.mobile && (
+                            <button
+                                type="button"
+                                aria-expanded={showMobile}
+                                onClick={() => setShowMobile(!showMobile)}
+                                className="btn btn--secondary mr-auto"
+                            >
+                                {showMobile ? "Close preview" : "View application"}
+                            </button>
+                        )}
+                        {liveUrl && (
+                            <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
+                                Live demo
+                            </a>
+                        )}
+                        {codeUrl && (
+                            <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="btn btn--secondary">
+                                View code
+                            </a>
+                        )}
+                    </div>
+                )}
             </div>
         </dialog>
     );

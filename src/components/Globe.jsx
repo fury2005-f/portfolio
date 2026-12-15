@@ -75,6 +75,10 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
     const canvas = canvasRef.current;
     let globe;
     let disposed = false;
+    let inView = false;
+    let loading = false;
+    let resumeFrame = null;
+    const isVisible = () => inView && !document.hidden;
     let phi = config.phi ?? 0;
     let width;
     const onResize = () => {
@@ -82,8 +86,10 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
     };
 
     async function load() {
+      loading = true;
       const { default: createGlobe } = await import("cobe");
-      if (disposed) return;
+      loading = false;
+      if (disposed || !isVisible()) return;
       onResize();
       globe = createGlobe(canvas, {
         ...globeColors(canvas),
@@ -91,7 +97,7 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
         width,
         height: width,
         onRender(state) {
-          if (!reducedMotion && !document.hidden && pointerInteracting.current === null) {
+          if (!reducedMotion && isVisible() && pointerInteracting.current === null) {
             phi += 0.005;
           }
           state.phi = phi + (reducedMotion ? r.get() : rs.get());
@@ -101,16 +107,35 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
       window.addEventListener("resize", onResize);
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      load();
+    function syncVisibility() {
+      if (disposed) return;
+      if (!isVisible()) {
+        if (resumeFrame !== null) cancelAnimationFrame(resumeFrame);
+        resumeFrame = null;
+        globe?.toggle(false);
+      } else if (!globe) {
+        if (!loading) load();
+      } else if (!globe.shouldRender && resumeFrame === null) {
+        // Let the renderer's last queued frame drain before restarting its loop.
+        resumeFrame = requestAnimationFrame(() => {
+          resumeFrame = null;
+          if (!disposed && isVisible()) globe.toggle(true);
+        });
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      inView = entries[entries.length - 1].isIntersecting;
+      syncVisibility();
     });
     observer.observe(canvas);
+    document.addEventListener("visibilitychange", syncVisibility);
 
     return () => {
       disposed = true;
       observer.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
+      if (resumeFrame !== null) cancelAnimationFrame(resumeFrame);
       globe?.destroy();
       window.removeEventListener("resize", onResize);
     };

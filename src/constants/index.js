@@ -20,7 +20,7 @@ export const myProjects = [
       ],
       mobile: null,
     },
-    // demo = GitHub repo URL, live = hosted app URL, none yet.
+    // demo = GitHub repo URL.
     links: {
       demo: "https://github.com/fury2005-f/ComplaintRadar",
       live: null,
@@ -94,7 +94,6 @@ export const myProjects = [
     },
     links: {
       demo: "https://github.com/fury2005-f/sentiment-analysis-system",
-      live: "https://sentiment-analysis-system-mu.vercel.app",
       download: null,
     },
     images: {

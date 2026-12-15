@@ -1,58 +1,48 @@
-import { useState, useEffect } from "react";
 import { Globe } from "../components/Globe";
 import WorkAvailability from "../components/WorkAvailability";
 import { Frameworks } from "../components/Frameworks";
-import ProjectSwitcher from "../components/ProjectSwitcher";
+import { experiences } from "../constants";
 
 const About = () => {
-    const [greeting, setGreeting] = useState("Hello");
-
-    useEffect(() => {
-        const getGreeting = () => {
-            const hour = new Date().getHours();
-            const greetings = {
-                morning: ["Good Morning!", "Rise and shine!", "Morning Grind!", "Top of the morning!"],
-                afternoon: ["Good Afternoon!", "Hello there!", "Hey there!", "What’s up?"],
-                evening: ["Good Evening!", "Evening", "Hey man", "How was your day?"],
-                night: ["How’s it going?", "Hello! Night Owl!", "Working Late Huh?"]
-            };
-
-            if (hour >= 5 && hour < 12) {
-                return greetings.morning[Math.floor(Math.random() * greetings.morning.length)];
-            } else if (hour >= 12 && hour < 17) {
-                return greetings.afternoon[Math.floor(Math.random() * greetings.afternoon.length)];
-            } else if (hour >= 17 && hour < 21) {
-                return greetings.evening[Math.floor(Math.random() * greetings.evening.length)];
-            } else {
-                return greetings.night[Math.floor(Math.random() * greetings.night.length)];
-            }
-        };
-
-        setGreeting(getGreeting());
-    }, []);
+    const education = experiences[0];
+    const hackathons = experiences.slice(1, 3);
 
     return (
         <section className="c-space section-spacing">
             <h2 className="text-heading text-left">About me</h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[18rem] mt-12 relative">
-                {/* Name and Description */}
-                <div className="well grid-1 flex items-end p-6 text-left">
-                    <img
-                        src="assets/great-wave.jpg"
-                        alt="The Great Wave off Kanagawa"
-                        className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none select-none"
-                    />
-                    <div
-                        className="absolute inset-0 bg-gradient-to-t from-paper/95 via-paper/55 to-transparent pointer-events-none"
-                        aria-hidden="true"
-                    />
-                    <div className="relative z-10 text-left">
-                        <p className="headtext font-semibold text-ink">{greeting}</p>
+                {/* Education */}
+                <div className="well grid-1 flex flex-col justify-start gap-2 md:gap-6 p-6 text-left">
+                    <div>
+                        <h3 className="headtext font-semibold text-ink">{education.title}</h3>
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted">
+                            <span>{education.job}</span>
+                            <span>{education.date}</span>
+                        </div>
+                    </div>
+                    <div className="space-y-1.5 md:space-y-4 text-sm leading-tight md:text-base md:leading-relaxed text-ink-2">
+                        <p>{education.contents[0]}</p>
+                        <p>{education.contents[1]}</p>
                     </div>
                 </div>
-                {/* Selected projects */}
-                <div className="well grid-2 text-left">
-                    <ProjectSwitcher />
+                {/* Hackathons */}
+                <div className="well grid-2 flex flex-col justify-center p-6 text-left">
+                    <ul>
+                        {hackathons.map((item, index) => (
+                            <li
+                                key={item.title}
+                                className={index > 0 ? "mt-4 border-t border-rule pt-4" : undefined}
+                            >
+                                <h3 className="text-lg md:text-xl font-semibold text-ink">
+                                    {item.title}
+                                </h3>
+                                <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted">
+                                    <span>{item.job}</span>
+                                    <span>{item.date}</span>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
                 {/* Location and Remote Work */}
                 <div className="well grid-3 p-6 text-left">

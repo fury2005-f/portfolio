@@ -24,7 +24,7 @@ const Footer = () => {
                         </a>
                     ))}
                 </div>
-                <p>© {currentYear} Bharath S, Zenith. All rights reserved.</p>
+                <p>© {currentYear} Bharath S. All rights reserved.</p>
             </div>
         </footer>
     );

@@ -4,6 +4,7 @@ const NAV_ITEMS = [
     { href: "#home", label: "Home" },
     { href: "#about", label: "About" },
     { href: "#work", label: "Work" },
+    { href: "#experiences", label: "Experience" },
     { href: "#contact", label: "Contact" },
 ];
 
@@ -79,7 +80,7 @@ const Navbar = () => {
                         href="/"
                         className="inline-flex min-h-11 items-center text-xl font-semibold text-ink hover:text-accent"
                     >
-                        Zenith
+                        Bharath S
                     </a>
                     {/* Burger Menu Button */}
                     <button

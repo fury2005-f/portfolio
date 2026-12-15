@@ -3,7 +3,6 @@ import Hero from '../sections/Hero';
 import About from '../sections/About';
 import Projects from '../sections/Projects';
 import Experiences from '../sections/Experiences';
-import Testimonials from '../sections/Testimonials';
 import Contact from '../sections/Contact';
 import Footer from '../sections/Footer';
 
@@ -26,12 +25,8 @@ const Home = () => {
           <Projects />
         </div>
         {/* Experiences Section */}
-        <div id="experiences">
+        <div id="experiences" className="scroll-mt-20">
           <Experiences />
-        </div>
-        {/* Testimonials Section */}
-        <div id="testimonials">
-          <Testimonials />
         </div>
         {/* Contact Section */}
         <div id="contact">

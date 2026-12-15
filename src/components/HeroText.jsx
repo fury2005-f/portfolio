@@ -1,7 +1,9 @@
 import { motion as Motion, useReducedMotion } from "motion/react";
+import { mySocials } from "../constants";
 import { FlipWords } from "./FlipWords";
 
-const words = ["Full-Stack", "ML-Powered", "Cloud-Native", "End-to-End"];
+const words = ["Full-Stack", "ML-Powered", "End-to-End"];
+const github = mySocials.find((social) => social.name === "Github");
 
 export default function HeroText() {
     const reducedMotion = useReducedMotion();
@@ -28,6 +30,19 @@ export default function HeroText() {
                 <span className="md:hidden">products</span>
                 <span className="hidden md:block">software &amp; data products</span>
             </p>
+            <div className="mt-8 flex justify-center gap-3 md:justify-start">
+                <a href="#work" className="btn btn--primary">
+                    View projects
+                </a>
+                <a
+                    href={github.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--secondary"
+                >
+                    GitHub
+                </a>
+            </div>
         </Motion.div>
     );
 }

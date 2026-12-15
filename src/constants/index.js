@@ -20,8 +20,11 @@ export const myProjects = [
       ],
       mobile: null,
     },
-    // demo = GitHub repo URL, live = hosted app URL; the owner will supply both.
-    links: { demo: null, live: null },
+    // demo = GitHub repo URL, live = hosted app URL, none yet.
+    links: {
+      demo: "https://github.com/fury2005-f/ComplaintRadar",
+      live: null,
+    },
     images: {
       web: "/assets/projects/complaintradar.png",
       mobile: null,
@@ -91,6 +94,7 @@ export const myProjects = [
     },
     links: {
       demo: "https://github.com/fury2005-f/sentiment-analysis-system",
+      live: "https://sentiment-analysis-system-mu.vercel.app",
       download: null,
     },
     images: {

@@ -6,8 +6,11 @@ Source: https://sketchfab.com/3d-models/birds-b2c32bd4b78747e5b061c8348128e205
 Title: Birds
 */
 
-import React, { useRef } from 'react'
-import { useGLTF } from '@react-three/drei'
+import { Suspense } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { easing } from 'maath'
+import Loader from './Loader'
+import { Float, useGLTF } from '@react-three/drei'
 
 export function Bird(props) {
   const { nodes, materials } = useGLTF('/models/birds.glb')
@@ -23,4 +26,22 @@ export function Bird(props) {
   )
 }
 
-useGLTF.preload('/models/birds.glb')
+function Rig() {
+  useFrame(({ camera, pointer }, delta) => {
+    easing.damp3(camera.position, [pointer.x / 10, 1 + pointer.y / 10, 3], 0.5, delta)
+  })
+}
+
+export default function BirdScene() {
+  return (
+    <Canvas aria-hidden="true" camera={{ position: [0, 1, 3] }}>
+      <Suspense fallback={<Loader />}>
+        <Float>
+          <Bird scale={1} />
+          <Rig />
+        </Float>
+      </Suspense>
+    </Canvas>
+  )
+}
+

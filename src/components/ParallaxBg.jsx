@@ -1,71 +1,34 @@
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion as Motion, useScroll, useSpring, useTransform } from "motion/react";
 
-const ParallaxBg = () => {
-    const { scrollYProgress } = useScroll();
-    const x = useSpring(scrollYProgress, { damping: 50 });
-    const planetsX = useTransform(x, [0, 0.5], ["0%", "-20%"]);
-    const mountain3Y = useTransform(x, [0, 0.5], ["0%", "70%"]);
-    const mountain2Y = useTransform(x, [0, 0.5], ["0%", "30%"]);
-    const mountain1Y = useTransform(x, [0, 0.5], ["0%", "0%"]);
-
+function Mountains({ far = 0, near = 0 }) {
     return (
-        <section className="absolute inset-0 bg-black/40">
-            <div
-                className="relative h-screen overflow-y-hidden"
-                style={{ filter: "hue-rotate(150deg) saturate(0.8) brightness(0.92)" }}
-            >
-                {/* Background Sky */}
-                <div 
-                    className="absolute inset-0 w-full h-screen -z-50" 
-                    style={{ 
-                        backgroundImage:"url(/assets/background-tempt-4.png)",
-                        backgroundPosition: "bottom",
-                        backgroundSize: "cover",
+        <div
+            aria-hidden="true"
+            className="absolute inset-0 overflow-clip"
+            style={{ filter: "hue-rotate(150deg) saturate(0.8) brightness(0.92)" }}
+        >
+            {[4, 3, 2, 1].map((layer) => (
+                <Motion.div
+                    key={layer}
+                    className="absolute inset-0 bg-cover bg-bottom"
+                    style={{
+                        backgroundImage: `url(/assets/background-tempt-${layer}.png)`,
+                        y: layer === 3 ? far : layer === 2 ? near : 0,
                     }}
                 />
-                {/* Mountain 3 */}
-                <motion.div
-                    className="absolute inset-0 -z-40"
-                    style={{ 
-                        backgroundImage:"url(/assets/background-tempt-3.png)",
-                        backgroundPosition: "bottom",
-                        backgroundSize: "cover",
-                        y: mountain3Y
-                    }}
-                />
-                {/* Planets */}
-                {/* <motion.div    
-                    className="absolute inset-0 -z-30"
-                    style={{ 
-                        backgroundImage:"url(/assets/planets.png)",
-                        backgroundPosition: "bottom",
-                        backgroundSize: "cover",
-                        x: planetsX
-                    }}
-                /> */}
-                {/* Mountain 2 */}
-                <motion.div
-                    className="absolute inset-0 -z-20"
-                    style={{ 
-                        backgroundImage:"url(/assets/background-tempt-2.png)",
-                        backgroundPosition: "bottom",
-                        backgroundSize: "cover",
-                        y: mountain2Y
-                    }}
-                />
-                {/* Mountain 1 */}
-                <motion.div
-                    className="absolute inset-0 -z-10"
-                    style={{ 
-                        backgroundImage:"url(/assets/background-tempt-1.png)",
-                        backgroundPosition: "bottom",
-                        backgroundSize: "cover",
-                        y: mountain1Y
-                    }}
-                />
-            </div>
-        </section>
-    )
-};
+            ))}
+        </div>
+    );
+}
 
-export default ParallaxBg;
+function MovingMountains() {
+    const { scrollYProgress } = useScroll();
+    const progress = useSpring(scrollYProgress, { damping: 50 });
+    const far = useTransform(progress, [0, 0.5], ["0%", "70%"]);
+    const near = useTransform(progress, [0, 0.5], ["0%", "30%"]);
+    return <Mountains far={far} near={near} />;
+}
+
+export default function ParallaxBg({ animate }) {
+    return animate ? <MovingMountains /> : <Mountains />;
+}

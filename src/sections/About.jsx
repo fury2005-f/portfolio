@@ -44,11 +44,11 @@ const About = () => {
                         ))}
                     </ul>
                 </div>
-                {/* Location and Remote Work */}
+                {/* Location */}
                 <div className="well grid-3 p-6 text-left">
                     <div className="relative z-10 w-[50%] sm:w-[45%]">
                         <h3 className="headtext font-semibold text-ink">Where I’m Based</h3>
-                        <p className="subtext">Bengaluru, India, working with teams anywhere.</p>
+                        <p className="subtext">Bengaluru, India.</p>
                     </div>
                     <figure className="absolute left-[30%] top-[10%]">
                         <Globe />
@@ -62,7 +62,7 @@ const About = () => {
                 <div className="well grid-5 flex items-end p-6 text-left">
                     <div className="relative z-10 w-[55%] md:w-[50%]">
                         <h3 className="headtext font-semibold text-ink">My Tech Stack</h3>
-                        <p className="subtext">The languages and tools I reach for across full-stack web, REST APIs, cloud, and machine learning.</p>
+                        <p className="subtext">The languages and tools I reach for across full-stack web, REST APIs, and machine learning.</p>
                     </div>
                     <div className="absolute inset-y-0 md:inset-y-9 w-full h-full start-[50%] md:scale-125">
                         <Frameworks />

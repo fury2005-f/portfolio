@@ -1,49 +1,50 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import { useMediaQuery } from 'react-responsive';
+import { motion as Motion } from 'motion/react';
 import { Heart, Target } from 'lucide-react';
 
 const HIGH_SCORE_KEY = 'balloon-game-high-score';
 const MAX_LIVES = 3;
 
 const BALLOON_COLORS = [
-    { body: '#35e0c1', highlight: '#a6f5e6' }, // sun (teal)
-    { body: '#4f9dff', highlight: '#b9d9ff' }, // coral (blue)
-    { body: '#7a57db', highlight: '#c7b6f5' }, // lavender (purple)
-    { body: '#ca2f8c', highlight: '#f3a8d6' }, // fuchsia (pink)
-    { body: '#57db96', highlight: '#b9f5d3' }, // mint (green)
-    { body: '#f5c451', highlight: '#fbe4a6' }, // gold
+    { body: 'var(--color-accent)', highlight: 'var(--color-ink)' },
+    { body: 'var(--color-rule-2)', highlight: 'var(--color-accent)' },
+    { body: 'var(--color-muted)', highlight: 'var(--color-ink)' },
 ];
 
 // A single floating, poppable balloon
-const Balloon = ({ balloon, onPop }) => {
+const Balloon = ({ balloon, onPop, reducedMotion }) => {
     const { x, y, size, color, swayDuration, swayDelay } = balloon;
 
     return (
         <div
-            className="absolute"
+            className="absolute bottom-0"
             style={{
                 left: `${x}%`,
-                bottom: `${y}px`,
+                translate: `0 ${-y}px`,
                 width: size,
                 transform: 'translateX(-50%)',
-                animation: `balloon-sway ${swayDuration}s ease-in-out ${swayDelay}s infinite`,
+                animation: reducedMotion ? undefined : `balloon-sway ${swayDuration}s ease-in-out ${swayDelay}s infinite`,
             }}
         >
-            <motion.button
+            <Motion.button
                 type="button"
                 aria-label="Pop balloon"
-                className="block cursor-crosshair touch-none select-none"
-                initial={{ scale: 0, opacity: 0 }}
+                className="block cursor-crosshair touch-none select-none rounded-pill active:opacity-80"
+                initial={reducedMotion ? false : { scale: 0.85, opacity: 0.7 }}
                 animate={{ scale: 1, opacity: 1 }}
-                whileHover={{ scale: 1.08 }}
+                whileHover={reducedMotion ? undefined : { scale: 1.08 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+                onClick={(event) => {
+                    if (event.detail === 0) onPop(balloon.id);
+                }}
                 onPointerDown={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     onPop(balloon.id);
                 }}
             >
-                <svg width={size} height={size * 1.3} viewBox="0 0 100 130" className="drop-shadow-lg pointer-events-none">
+                <svg aria-hidden="true" width={size} height={size * 1.3} viewBox="0 0 100 130" className="pointer-events-none">
                     <defs>
                         <radialGradient id={`balloon-grad-${balloon.id}`} cx="35%" cy="28%" r="75%">
                             <stop offset="0%" stopColor={color.highlight} />
@@ -52,9 +53,9 @@ const Balloon = ({ balloon, onPop }) => {
                     </defs>
                     <ellipse cx="50" cy="50" rx="48" ry="55" fill={`url(#balloon-grad-${balloon.id})`} />
                     <polygon points="42,101 58,101 50,113" fill={color.body} />
-                    <line x1="50" y1="113" x2="50" y2="129" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
+                    <line x1="50" y1="113" x2="50" y2="129" stroke="var(--color-ink)" strokeOpacity="0.45" strokeWidth="1.5" />
                 </svg>
-            </motion.button>
+            </Motion.button>
         </div>
     );
 };
@@ -69,7 +70,7 @@ const PopBurst = ({ pop }) => {
             className="absolute pointer-events-none"
             style={{ left: `${x}%`, bottom: `${y}px`, transform: 'translateX(-50%)' }}
         >
-            <motion.div
+            <Motion.div
                 className="rounded-full"
                 style={{ width: size, height: size, background: color.body, marginLeft: -size / 2, marginTop: -size / 2 }}
                 initial={{ scale: 1, opacity: 0.9 }}
@@ -79,7 +80,7 @@ const PopBurst = ({ pop }) => {
             {particles.map((_, i) => {
                 const angle = (i / particles.length) * Math.PI * 2;
                 return (
-                    <motion.span
+                    <Motion.span
                         key={i}
                         className="absolute rounded-full"
                         style={{ width: 6, height: 6, background: color.highlight, left: 0, top: 0 }}
@@ -94,6 +95,7 @@ const PopBurst = ({ pop }) => {
 };
 
 const BalloonGame = () => {
+    const reducedMotion = useMediaQuery({ query: "(prefers-reduced-motion: reduce)" });
     const [score, setScore] = useState(0);
     const [lives, setLives] = useState(MAX_LIVES);
     const [gameStarted, setGameStarted] = useState(false);
@@ -235,77 +237,66 @@ const BalloonGame = () => {
     return (
         <div
             ref={containerRef}
-            className="relative w-full h-full overflow-hidden rounded-2xl select-none"
-            style={{ background: 'linear-gradient(to bottom, #06091f, #1f1e39 55%, #282b4b)' }}
+            className="relative size-full overflow-clip select-none text-ink bg-linear-to-b from-paper-2 to-paper-3"
         >
-            {/* Ambient glow */}
-            <div className="absolute -left-10 -top-10 w-40 h-40 bg-lavender opacity-20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -right-10 bottom-0 w-40 h-40 bg-sun opacity-20 rounded-full blur-3xl pointer-events-none" />
-
-            {/* Start Screen */}
             {!gameStarted && (
-                <div
-                    className="absolute inset-0 bg-black/90 z-40 flex items-center justify-center cursor-pointer px-4"
+                <button
+                    type="button"
+                    className="absolute inset-1 z-40 flex flex-col items-center justify-center gap-3 bg-paper-2 px-4 text-center cursor-pointer active:opacity-85"
                     onClick={startGame}
                 >
-                    <div className="text-white text-center">
-                        <Target className="mx-auto mb-3 w-10 h-10 text-sun" />
-                        <h1 className="text-3xl sm:text-5xl font-medium">POP THE BALLOONS!</h1>
-                        <div className="text-sm mt-4 sm:mt-0 sm:absolute sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2 text-subtext opacity-70">
-                            Tap or click each balloon before it flies away
-                        </div>
-                    </div>
-                </div>
+                    <Target aria-hidden="true" className="size-10 text-accent" />
+                    <span className="text-3xl sm:text-4xl font-medium text-balance">Pop the balloons!</span>
+                    <span className="text-sm text-muted">Tap or click each balloon before it flies away</span>
+                </button>
             )}
 
-            {/* Game Over Screen */}
             {gameOver && (
-                <div
-                    className="absolute inset-0 bg-black/80 z-40 flex items-center justify-center cursor-pointer"
+                <button
+                    type="button"
+                    className="absolute inset-1 z-40 flex flex-col items-center justify-center gap-2 bg-paper-2 text-center cursor-pointer active:opacity-85"
                     onClick={restartGame}
                 >
-                    <div className="text-white text-center">
-                        <h1 className="text-4xl sm:text-5xl font-medium">GAME OVER</h1>
-                        <p className="text-subtext">
-                            {score > highScore ? 'New Highscore:' : 'Score:'} {score}
-                        </p>
-                        {score <= highScore && <p className="text-subtext">Highscore: {highScore}</p>}
-                        <div className="text-sm absolute bottom-6 left-1/2 -translate-x-1/2 text-subtext opacity-70">
-                            Tap to play again
-                        </div>
-                    </div>
-                </div>
+                    <span className="text-3xl sm:text-4xl font-medium">Game over</span>
+                    <span className="text-ink-2">
+                        {score > highScore ? 'New highscore:' : 'Score:'} {score}
+                    </span>
+                    {score <= highScore && <span className="text-ink-2">Highscore: {highScore}</span>}
+                    <span className="mt-2 text-sm text-muted">Tap to play again</span>
+                </button>
             )}
 
             {/* Balloons */}
-            {balloons.map((balloon) => (
-                <Balloon key={balloon.id} balloon={balloon} onPop={popBalloon} />
+            {!gameOver && balloons.map((balloon) => (
+                <Balloon key={balloon.id} balloon={balloon} onPop={popBalloon} reducedMotion={reducedMotion} />
             ))}
 
             {/* Pop bursts */}
-            {pops.map((pop) => (
+            {!reducedMotion && pops.map((pop) => (
                 <PopBurst key={pop.id} pop={pop} />
             ))}
 
-            {/* Lives */}
-            <div className="absolute top-2 left-4 flex gap-1 z-10">
-                {Array.from({ length: MAX_LIVES }).map((_, i) => (
-                    <Heart
-                        key={i}
-                        className={`w-4 h-4 sm:w-5 sm:h-5 ${i < lives ? 'text-fuchsia fill-fuchsia' : 'text-white/20'}`}
-                    />
-                ))}
-            </div>
+            <div hidden={!gameStarted || gameOver} className="pointer-events-none">
+                {/* Lives */}
+                <div role="img" aria-label={`${lives} lives remaining`} className="absolute top-2 left-4 flex gap-1 z-10">
+                    {Array.from({ length: MAX_LIVES }).map((_, i) => (
+                        <Heart aria-hidden="true"
+                            key={i}
+                            className={`w-4 h-4 sm:w-5 sm:h-5 ${i < lives ? 'text-accent fill-accent' : 'text-rule-2'}`}
+                        />
+                    ))}
+                </div>
 
-            {/* Score */}
-            <div className="absolute top-2 right-4 flex flex-col items-center z-10">
-                <h3 className="text-heading">{score}</h3>
-                <p className="text-white text-sm font-mono">HI {highScore}</p>
-            </div>
+                {/* Score */}
+                <div className="absolute top-2 right-4 flex flex-col items-center z-10">
+                    <h3 className="text-2xl font-semibold tabular-nums">{score}</h3>
+                    <p className="text-muted text-sm" aria-label={`Highscore: ${highScore}`}>Hi {highScore}</p>
+                </div>
 
-            {/* Instructions */}
-            <div className="absolute bottom-4 left-4 text-white text-xs font-mono opacity-70 z-10">
-                Tap balloons to pop them
+                {/* Instructions */}
+                <div className="absolute bottom-4 left-4 text-muted text-sm z-10">
+                    Tap balloons to pop them
+                </div>
             </div>
         </div>
     );

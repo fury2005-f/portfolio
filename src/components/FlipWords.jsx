@@ -20,6 +20,7 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
 
   return (
     <div className={twMerge("grid", className)}>
+      <span className="sr-only">{words.join(", ")}</span>
       {/* Reserve the widest word so the centered layout stays still. */}
       {words.map((word) => (
         <span aria-hidden="true" key={word} className="invisible col-start-1 row-start-1">
@@ -27,10 +28,11 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
         </span>
       ))}
       {reducedMotion ? (
-        <span className="col-start-1 row-start-1">{currentWord}</span>
+        <span aria-hidden="true" className="col-start-1 row-start-1">{currentWord}</span>
       ) : (
         <AnimatePresence initial={false}>
           <Motion.span
+            aria-hidden="true"
             key={currentWord}
             className="col-start-1 row-start-1"
             initial={{ opacity: 0, y: 10 }}

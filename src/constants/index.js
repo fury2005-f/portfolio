@@ -1,5 +1,40 @@
 export const myProjects = [
   {
+    id: 4,
+    title: "ComplaintRadar",
+    description:
+      "A model that scores each consumer financial complaint at intake for monetary relief and a late company response, then fills the weekly review queue by risk instead of arrival order.",
+    proof: "Reviewing the riskiest 30% of each week's queue caught 85% of escalations on January to June 2026 complaints never used for fitting.",
+    subDescription: {
+      general: [
+        "Built on 500,000 CFPB consumer complaints with narratives, January 2022 to June 2026.",
+        "Compared against a text-only model, a company-history rule and first in, first out ordering on 63,631 held-out 2026 complaints.",
+        "Controlled leakage: outcome fields are never features and a check recomputes 300 random feature rows with plain date filters.",
+        "Reported limits openly: the dollar savings rest on assumed review costs, and the test numbers are slightly optimistic.",
+      ],
+      web: [
+        "TF-IDF text features and LightGBM models, calibrated on 2025 data.",
+        "Monetary relief champion reached 0.393 PR-AUC and 0.909 ROC-AUC on the 2026 test set.",
+        "SLA breach champion reached 0.748 PR-AUC and 0.962 ROC-AUC, learning a correction on top of the company's past breach rate.",
+        "SHAP summary plots, subgroup recall and drift checks (PSI), served through a FastAPI backend and a Streamlit dashboard.",
+      ],
+      mobile: null,
+    },
+    // demo = GitHub repo URL, live = hosted app URL; the owner will supply both.
+    links: { demo: null, live: null },
+    images: {
+      web: "/assets/projects/complaintradar.png",
+      mobile: null,
+    },
+    logo: null,
+    tags: [
+      { id: 1, name: "Python", path: "/assets/logos/python.svg" },
+      { id: 2, name: "LightGBM", path: "/assets/logos/algorithm.png" },
+      { id: 3, name: "FastAPI", path: "/assets/logos/algorithm.png" },
+      { id: 4, name: "Streamlit", path: "/assets/logos/algorithm.png" },
+    ],
+  },
+  {
     id: 1,
     title: "Predictive Maintenance System",
     description:

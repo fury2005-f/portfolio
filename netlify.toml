@@ -7,6 +7,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # public EmailJS ids end up in the browser bundle on purpose
+  SECRETS_SCAN_OMIT_KEYS = "VITE_EMAILJS_SERVICE_ID,VITE_EMAILJS_TEMPLATE_ID,VITE_EMAILJS_PUBLIC_KEY"
 
 # SPA fallback (same as public/_redirects, kept here for Git builds)
 [[redirects]]

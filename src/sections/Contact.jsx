@@ -3,7 +3,6 @@ import emailjs from "@emailjs/browser";
 import { Send, Mail } from "lucide-react";
 import Alert from "../components/Alert";
 import CopyEmailButton from "../components/CopyEmailButton";
-import { Particles } from "../components/Particles";
 
 const OWNER_EMAIL = "bharath2s005@gmail.com";
 
@@ -100,12 +99,6 @@ const Contact = () => {
 
     return (
         <section className="relative flex items-center c-space section-spacing">
-            <Particles
-                className="absolute inset-0 -z-50 pointer-events-none"
-                quantity={100}
-                ease={80}
-                refresh
-            />
             {showAlert && <Alert type={alertType} text={alertMessage} />}
             <div className="well relative z-10 mx-auto w-full min-w-0 max-w-xl p-5 text-left sm:p-8">
                 <div className="mb-8">

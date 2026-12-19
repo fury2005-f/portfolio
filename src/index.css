@@ -2,18 +2,22 @@
 /* postcss-disable */
 @import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap");
 @import "tailwindcss";
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 @theme static {
   --font-sans: "Funnel Display", sans-serif;
-  --color-paper: oklch(13% 0.02 215);
-  --color-paper-2: oklch(17% 0.025 215);
-  --color-paper-3: oklch(22% 0.03 215);
+  --color-paper: #05060f;
+  --color-paper-2: #0c0e1f;
+  --color-paper-3: #151833;
   --color-ink: oklch(96% 0.01 200);
   --color-ink-2: oklch(85% 0.015 205);
   --color-muted: oklch(70% 0.03 210);
-  --color-rule: oklch(28% 0.03 215);
-  --color-rule-2: oklch(38% 0.04 212);
-  --color-accent: oklch(80% 0.13 190);
-  --color-accent-ink: oklch(15% 0.03 215);
+  --color-rule: #262a45;
+  --color-rule-2: #3a3f63;
+  --color-accent: #ff9a3c;
+  --color-accent-ink: #05060f;
   --color-live: oklch(80% 0.15 155);
   --radius-card: 12px;
   --radius-pill: 999px;
@@ -241,4 +245,24 @@ body {
   [style*="balloon-sway"] {
     animation-play-state: paused !important;
   }
+}
+
+/* skill card: eases in and out (browsers without these features just open it instantly) */
+.skill-card {
+  opacity: 0;
+  transform: translateY(48px) scale(0.92);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.skill-card[open] { opacity: 1; transform: none; }
+.skill-card::backdrop {
+  background: transparent;
+  transition: background-color 0.35s ease, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.skill-card[open]::backdrop { background: rgb(0 0 0 / 0.72); }
+@starting-style {
+  .skill-card[open] { opacity: 0; transform: translateY(48px) scale(0.92); }
+  .skill-card[open]::backdrop { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-card, .skill-card::backdrop { transition: none; }
 }

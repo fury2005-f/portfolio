@@ -132,7 +132,7 @@ export const myProjects = [
       download: null,
     },
     images: {
-      web: "/assets/projects/bank-management.png",
+      web: "/assets/projects/bank-dashboard.png",
       mobile: null,
     },
     logo: null,
@@ -173,7 +173,7 @@ export const experiences = [
       "Pursuing a B.Tech in Computer Science with a CGPA of 8.75/10.",
       "Coursework across Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, DBMS, and Computer Networks.",
       "Built a grounding in the software development lifecycle (SDLC) and applied it across course and personal projects.",
-      "Studied AWS cloud fundamentals: EC2, S3, IAM, Lambda, RDS, VPC basics, and CloudWatch.",
+      "Learned AWS cloud fundamentals from YouTube: EC2, S3, IAM, Lambda, RDS, VPC basics, and CloudWatch.",
     ],
   },
   {

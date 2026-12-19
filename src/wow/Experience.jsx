@@ -19,7 +19,7 @@ function Milestone({ item, index }) {
                 whileHover={{ y: -6 }}
                 style={{ transformPerspective: 900 }}
                 className="overflow-hidden rounded-3xl border border-white/15 bg-[#0c0e1f]/80 p-6 backdrop-blur-md transition-[border-color,box-shadow] hover:border-[#ff9a3c] hover:shadow-[0_0_50px_rgba(255,154,60,0.25)]">
-                <p aria-hidden="true" className="pointer-events-none absolute right-4 top-1 text-7xl font-extrabold tracking-tighter text-white/[0.07]">{item.date.slice(0, 4)}</p>
+                <p aria-hidden="true" className="pointer-events-none absolute right-4 top-1 text-7xl font-extrabold tracking-tight text-white/[0.07]">{item.date.slice(0, 4)}</p>
                 <p className="text-sm text-[#ff9a3c]">{item.date}</p>
                 <h3 className="mt-2 text-2xl font-bold md:text-3xl">{item.title}</h3>
                 <p className="text-white/65">{item.job}</p>

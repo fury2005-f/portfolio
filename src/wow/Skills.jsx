@@ -54,7 +54,7 @@ export default function Skills() {
                                     className="relative flex aspect-square w-full flex-col items-center justify-center rounded-xl border bg-[#0a0c1c]/85 p-1 transition duration-200 hover:-translate-y-1 hover:scale-110 hover:shadow-[0_0_28px_var(--c)]"
                                     style={{ "--c": color, borderColor: `${color}66` }}>
                                     {item.uses.length > 0 && <span aria-hidden="true" className="absolute right-2 top-2 size-1.5 rounded-full" style={{ backgroundColor: color }} />}
-                                    <span className="font-[Segoe_UI,Arial,sans-serif] text-3xl font-extrabold md:text-4xl" style={{ color }}>{item.symbol}</span>
+                                    <span className=" text-3xl font-extrabold md:text-4xl" style={{ color }}>{item.symbol}</span>
                                     <span className="mt-1 text-center text-[11px] leading-tight text-white/85">{item.name}</span>
                                 </button>
                             </div>
@@ -69,7 +69,7 @@ export default function Skills() {
                 {open && (
                     <div key={open.name} className="p-6 sm:p-8" style={{ borderTop: `4px solid ${groups[open.group][1]}` }}>
                         <div className="flex items-center gap-4">
-                            <span aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-2xl border font-[Segoe_UI,Arial,sans-serif] text-3xl font-extrabold" style={{ color: groups[open.group][1], borderColor: groups[open.group][1] }}>{open.symbol}</span>
+                            <span aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-2xl border text-3xl font-extrabold" style={{ color: groups[open.group][1], borderColor: groups[open.group][1] }}>{open.symbol}</span>
                             <div>
                                 <p className="text-xs uppercase tracking-[0.25em]" style={{ color: groups[open.group][1] }}>{groups[open.group][0]}</p>
                                 <h3 id="skill-name" className="text-2xl font-extrabold tracking-tight sm:text-3xl">{open.name}</h3>

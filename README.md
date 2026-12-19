@@ -1,83 +1,51 @@
-# Zenith
+# Bharath S · Portfolio
 
-The personal portfolio of **Bharath S** — a Computer Science undergraduate working across
-**full-stack web development**, **REST APIs**, **cloud**, and **machine learning**.
-Built with **Vite**, **React**, **Three.js**, and **TailwindCSS**.
+Full-stack and machine learning developer. This is the source of my portfolio site.
 
----
+## What's on it
 
-## ✨ Features
+- A spiral galaxy drawn with Three.js that stays behind the whole page
+- Skills as a periodic table, with a card for each skill showing where I used it
+- Four projects with results, screenshots and repository links
+- A scroll-driven experience timeline
+- A contact form that sends through EmailJS
 
-- Interactive 3D hero scene powered by Three.js and React Three Fiber
-- Scroll-based animations and transitions with Motion
-- Project case studies with hover-to-reveal detail panels
-- Education & milestones timeline
-- Orbiting tech-stack showcase
-- Working contact form via EmailJS
+## Run it
 
----
+Needs Node 20.19 or newer.
 
-## 🚀 Running the Project
-
-Install dependencies:
 ```bash
 npm install
+npm run dev      # development server
+npm run build    # production build in dist/
+npm run preview  # serve the build locally
 ```
 
-Start the dev server:
-```bash
-npm run dev
-```
+## Contact form
 
-> It's `npm run dev`, not `npm start`.
+Copy `.env.example` to `.env` and fill in the values from the EmailJS dashboard:
 
----
-
-## 🏗 Building for Production
-
-```bash
-npm run build
-npm run preview
-```
-
----
-
-## 📁 Project Structure
-```
-zenith/
-├── src/
-│   ├── components/      # Reusable React components
-│   ├── sections/        # Page sections (Hero, About, Projects, ...)
-│   ├── constants/       # Project, timeline, and profile data
-│   └── pages/           # Routed pages
-├── public/              # Static assets (logos, images, models)
-├── package.json
-├── tailwind.config.js
-├── vite.config.js
-└── README.md
-```
-
----
-
-## 🧰 Tech Stack
-
-- [React](https://react.dev/) + [Vite](https://vitejs.dev/)
-- [Three.js](https://threejs.org/) via [@react-three/fiber](https://r3f.docs.pmnd.rs/) & [drei](https://github.com/pmndrs/drei)
-- [Motion](https://motion.dev/) for animation
-- [TailwindCSS](https://tailwindcss.com/) for styling
-- [EmailJS](https://www.emailjs.com/) for the contact form
-
----
-
-## 🔑 Environment Variables
-
-The contact form expects the following (see `.env`):
 ```
 VITE_EMAILJS_SERVICE_ID=
 VITE_EMAILJS_TEMPLATE_ID=
 VITE_EMAILJS_PUBLIC_KEY=
 ```
 
----
+The template receives `from_name`, `from_email` and `message`. The values are read at build time, so set them in your hosting settings and redeploy after any change. Without them the form opens the visitor's email app instead.
 
-Built on the "Olympus" portfolio template, redesigned and re-themed for Zenith.
+## Where to edit
+
+| What | File |
+|---|---|
+| Projects, experience, social links | `src/constants/index.js` |
+| Skills and their descriptions | `src/wow/skillData.js` |
+| Page layout and project sections | `src/wow/Site.jsx` |
+| Galaxy | `src/wow/Field.jsx` |
+
+## Built with
+
+React, Vite, Tailwind CSS, React Three Fiber, Motion and EmailJS.
+
+## Credits
+
+Started from the "Olympus" portfolio template. The unused bird model in `public/models` is ["Birds"](https://sketchfab.com/3d-models/birds-b2c32bd4b78747e5b061c8348128e205) by Vladislav Laryushin, CC BY 4.0.

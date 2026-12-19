@@ -128,7 +128,7 @@ export default function Site() {
             <main id="top" className="relative z-10">
                 <section id="home" className="h-screen">
                     <div className={`flex h-full flex-col items-center px-6 pt-[16vh] text-center ${shadow}`}>
-                        <h1 className="text-[clamp(3.5rem,13vw,11rem)] font-extrabold leading-none tracking-tighter">Bharath S</h1>
+                        <h1 className="text-[clamp(3.5rem,13vw,11rem)] font-extrabold leading-none tracking-tight">Bharath S</h1>
                         <p className="mx-auto mt-5 max-w-none text-lg text-white/85 md:text-2xl">Full-stack and machine learning developer</p>
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
                             <Out href={RESUME} className={solid}>Resume</Out>
@@ -140,7 +140,7 @@ export default function Site() {
 
                 <section id="skills" className="min-h-screen px-6 pb-16 pt-24 md:px-[7vw]">
                     <p className={kicker}>What I work with</p>
-                    <h2 className={`mt-3 text-[clamp(4rem,14vw,11rem)] font-extrabold leading-none tracking-tighter ${shadow}`}>Skills</h2>
+                    <h2 className={`mt-3 text-[clamp(4rem,14vw,11rem)] font-extrabold leading-none tracking-tight ${shadow}`}>Skills</h2>
                     <Skills />
                 </section>
 
@@ -149,7 +149,7 @@ export default function Site() {
                 </div>
 
                 <section id="experience" className="min-h-screen px-6 pb-20 pt-24 md:px-[7vw]">
-                    <h2 className={`text-[clamp(3rem,9vw,7rem)] font-extrabold leading-none tracking-tighter ${shadow}`}>Experience</h2>
+                    <h2 className={`text-[clamp(3rem,9vw,7rem)] font-extrabold leading-none tracking-tight ${shadow}`}>Experience</h2>
                     <Experience />
                 </section>
 
